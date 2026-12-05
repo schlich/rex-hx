@@ -3,10 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    helix-steel = {
-      url = "github:mattwparas/helix/steel-event-system";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Keep mattwparas/helix's own nixpkgs lock so its pinned tree-sitter grammars
+    # (e.g. tree-sitter-perl vs glibc 2.44 C23 bsearch) and Rust toolchain stay compatible.
+    helix-steel.url = "github:mattwparas/helix/steel-event-system";
   };
 
   outputs =
